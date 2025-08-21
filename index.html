@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>YouTube Clone</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Roboto";
+        scrollbar-width: none;
+      }
+
+      .top {
+        height: 15dvh;
+        width: 85dvw;
+        color: white;
+        background-color: black;
+        background-size: cover;
+        position: fixed;
+        top: 0;
+        right: 0;
+      }
+
+      .top1 {
+        height: 7.5%;
+        width: 85%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        background-color: #0f0f0f;
+        background-size: cover;
+        display: flex;
+      }
+      .top11 {
+        height: 100%;
+        width: 80%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .bar {
+        width: 70%;
+        background-color: #222222;
+        background-size: cover;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: solid;
+        border-color: #2e2e2e;
+        border-radius: 25px;
+      }
+      .searching {
+        width: 90%;
+        height: 100%;
+        outline: none;
+        padding: 10px;
+        color: white;
+        margin: 0;
+        border: none;
+        background-color: #0f0f0f;
+        border-radius: 25px 0px 0px 25px;
+        font-size: 15px;
+      }
+      .searchicon {
+        padding: 0px 20px;
+      }
+      .mic {
+        background-color: #222222;
+        background-size: cover;
+        margin: 15px;
+        padding: 10px 10px;
+        border-radius: 50px;
+      }
+      .miccuu {
+        font-size: 10px;
+      }
+      .top121 {
+        display: flex;
+        color: white;
+        background-color: #222222;
+        background-size: cover;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        border-radius: 25px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .top1211 {
+        margin: 5px;
+      }
+
+      .top12 {
+        display: flex;
+        height: 100%;
+        width: 20%;
+        background-color: #0f0f0f;
+        justify-content: space-evenly;
+        align-items: center;
+      }
+      .top1212 {
+        background-color: green;
+        cursor: pointer;
+        background-size: cover;
+        border-radius: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .top1212 h6 {
+        padding: 10px;
+        margin: 0px 5px 0px 5px;
+        font-size: 20px;
+      }
+      .top1 i {
+        font-size: 20px;
+        color: white;
+        cursor: pointer;
+      }
+      .top2 {
+        height: 7.5%;
+        width: 85%;
+        overflow: scroll;
+        scrollbar-width: none;
+        display: flex;
+        align-items: center;
+        position: fixed;
+        top: 7.5%;
+        right: 0;
+        background-color: #0f0f0f;
+        background-size: cover;
+      }
+      .fav {
+        height: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #222222;
+        background-size: cover;
+        margin: 5px;
+        padding: 5px 15px;
+        border-radius: 10px;
+      }
+      .fav:hover {
+        color: #0f0f0f;
+        background-color: white;
+        transition: 0.5s all ease;
+      }
+      .top121:hover {
+        color: #0f0f0f;
+        background-color: white;
+        transition: 0.5s all ease;
+        .plusicon {
+          color: #0f0f0f;
+        }
+      }
+      .main {
+        height: 85dvh;
+        width: 85dvw;
+        color: white;
+        display: flex;
+        scrollbar-width: none;
+        justify-content: space-evenly;
+        position: fixed;
+        flex-wrap: wrap;
+        bottom: 0;
+        right: 0;
+        background-color: #0f0f0f;
+        background-size: cover;
+        overflow: scroll;
+      }
+      .box {
+        height: 50%;
+        width: 30%;
+        cursor: pointer;
+        margin: 10px;
+        border-radius: 10px;
+
+        background-size: cover;
+      }
+      .box:hover {
+        background-color: #222222;
+        transition: 0.4s all ease;
+      }
+      .images {
+        width: 100%;
+        border-radius: 10px;
+      }
+      .main2 {
+        display: flex;
+        align-items: start;
+        justify-content: center;
+        padding: 5px;
+      }
+
+      .main21 {
+        width: 10%;
+        height: 50%;
+      }
+      .imag {
+        width: 100%;
+        border-radius: 25px;
+      }
+      .main22 {
+        width: 85%;
+        height: 100%;
+      }
+      .main221 {
+        width: 100%;
+        height: 50%;
+      }
+      .main23 {
+        width: 5%;
+        height: 50%;
+        padding: 5px;
+      }
+      .Discrp {
+        margin: 10px;
+      }
+      .main222 {
+        width: 100%;
+        height: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+      }
+      .main222 p {
+        font-size: 10px;
+        padding: 5px 15px;
+        margin: -3px;
+      }
+      .left {
+        height: 100dvh;
+        width: 15dvw;
+        display: flex;
+
+        flex-direction: column;
+        color: white;
+        
+        background-size: cover;
+        position: fixed;
+        font-family: "Roboto";
+        left: 0;
+        top: 0;
+      }
+      .left i {
+        font-size: 20px;
+      }
+      .left1 {
+        width: 15%;
+        height: 10%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        background-color: #0f0f0f;
+        background-size: cover;
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+      }
+      .YTLOGO {
+        width: 45%;
+        height: 50%;
+        margin: 15px 5px 15px 15px;
+      }
+      .left12 {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .left12 p {
+        font-size: 10px;
+        font-weight: 50px;
+      }
+      .left11 {
+        display: flex;
+      }
+      .menubar {
+        padding: 15px;
+      }
+      .left2 {
+        width: 15%;
+      }
+      .left2 {
+        height: 90%;
+        width: 15%;
+        cursor: pointer;
+        overflow: scroll;
+        scrollbar-width: none;
+        background-color: #0f0f0f;
+        background-size: cover;
+        position: fixed;
+        left: 0;
+        bottom: 0;
+      }
+      .table1 {
+        padding: 10px;
+      }
+      .left hr {
+        opacity: 0.3;
+        margin: -2px 10px;
+      }
+      .rightArrow {
+        opacity: 0.5;
+      }
+      .table2 {
+        padding: 5px;
+        display: flex;
+        margin: 5px 10px;
+      }
+      .exploretag {
+        margin: 5px 0px;
+        padding: 10px 0px 0px 15px;
+      }
+      .left2 tr:hover{
+        background-color: #222222;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="top1">
+        <div class="top11">
+          <form action="https://www.youtube.com/results" class="bar">
+            <input
+              type="text"
+              name="search_query"
+              placeholder="Search"
+              class="searching"
+            />
+            <i class="fa-solid fa-magnifying-glass searchicon"></i>
+          </form>
+          <div class="mic">
+            <i class="fa-solid fa-microphone miccuu"></i>
+          </div>
+        </div>
+        <div class="top12">
+          <div class="top121">
+            <i class="fa-solid fa-plus plusicon"></i>
+            <h5 class="top1211">Create</h5>
+          </div>
+          <i class="fa-solid fa-bell"></i>
+          <div class="top1212">
+            <h6>Y</h6>
+          </div>
+        </div>
+      </div>
+      <div class="top2">
+        <div class="fav">
+          <h5>All</h5>
+        </div>
+        <div class="fav">
+          <h5>Music</h5>
+        </div>
+        <div class="fav">
+          <h5>Mixes</h5>
+        </div>
+        <div class="fav">
+          <h5>Gaming</h5>
+        </div>
+        <div class="fav">
+          <h5>Live</h5>
+        </div>
+        <div class="fav">
+          <h5>Telugu</h5>
+        </div>
+        <div class="fav">
+          <h5>Java</h5>
+        </div>
+        <div class="fav">
+          <h5>Hindi</h5>
+        </div>
+        <div class="fav">
+          <h5>English</h5>
+        </div>
+        <div class="fav">
+          <h5>Series</h5>
+        </div>
+        <div class="fav">
+          <h5>Food</h5>
+        </div>
+        <div class="fav">
+          <h5>Creativity</h5>
+        </div>
+        <div class="fav">
+          <h5>C++</h5>
+        </div>
+        <div class="fav">
+          <h5>Python</h5>
+        </div>
+        <div class="fav">
+          <h5>SQL</h5>
+        </div>
+        <div class="fav">
+          <h5>CID</h5>
+        </div>
+        <div class="fav">
+          <h5>Earth</h5>
+        </div>
+        <div class="fav">
+          <h5>Algorithms</h5>
+        </div>
+        <div class="fav">
+          <h5>Jokes</h5>
+        </div>
+        <div class="fav">
+          <h5>C</h5>
+        </div>
+        <div class="fav">
+          <h5>Drinks</h5>
+        </div>
+        <div class="fav">
+          <h5>Cars</h5>
+        </div>
+        <div class="fav">
+          <h5>Bikes</h5>
+        </div>
+        <div class="fav">
+          <h5>Police</h5>
+        </div>
+        <div class="fav">
+          <h5>Govt.</h5>
+        </div>
+        <div class="fav">
+          <h5>PhP</h5>
+        </div>
+        <div class="fav">
+          <h5>MongoDB</h5>
+        </div>
+        <div class="fav">
+          <h5>MySQL</h5>
+        </div>
+        <div class="fav">
+          <h5>Horror</h5>
+        </div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="box">
+        <img src="image1.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image1-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Made With AI | Modren Generation in J...</h4>
+            </div>
+            <div class="main222">
+              <p>AI Creations</p>
+              <p>3.1M views . 4 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image2.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image2-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Best Leader | Ruler and What not ?...</h4>
+            </div>
+            <div class="main222">
+              <p>News always</p>
+              <p>1.1M views . 2 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image3.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image3-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">One of the Most Common Scam in i...</h4>
+            </div>
+            <div class="main222">
+              <p>Education Tech</p>
+              <p>3.9M views . 9 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image4.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image4-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Stop Wasting Time | 2025 Edition tha...</h4>
+            </div>
+            <div class="main222">
+              <p>Get Updated</p>
+              <p>2.1M views . 6 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image5.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image5-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Leave Your Comfort Zone Now...! | H...</h4>
+            </div>
+            <div class="main222">
+              <p>Meluko Baluda</p>
+              <p>3M views . 4 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image6.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image6-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Your Gamer Girl is here!!! | Watch Now...</h4>
+            </div>
+            <div class="main222">
+              <p>Rush GamePlay</p>
+              <p>4.1M views . 2 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image7.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image7-2.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">"I Bet You Don't Know this!!🍒" | Watch...</h4>
+            </div>
+            <div class="main222">
+              <p>Zoya Gaming</p>
+              <p>9.1M views . 1 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image8.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image8-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Daily 20Min Work-out | No need of GY...</h4>
+            </div>
+            <div class="main222">
+              <p>Muscle Builder</p>
+              <p>1.5M views . 5 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image9.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image9-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Watch How Ronaldo Had His Trip | Wel...</h4>
+            </div>
+            <div class="main222">
+              <p>Un-Wanted Talks</p>
+              <p>1.1M views . 3 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image10.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image10-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Image You're at 1% | Unlock Your Full...</h4>
+            </div>
+            <div class="main222">
+              <p>Oppenheimer</p>
+              <p>4.1M views . 2 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image11.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image11-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">Adventures Of best 3!!! | iShowSpeed |...</h4>
+            </div>
+            <div class="main222">
+              <p>Mr. Beast</p>
+              <p>8.4M views . 2 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+      <div class="box">
+        <img src="image12.png" class="images" />
+        <div class="main2">
+          <div class="main21">
+            <img src="image12-1.png" class="imag" />
+          </div>
+          <div class="main22">
+            <div class="main221">
+              <h4 class="Discrp">The Ultimate Match Comes Here | Ind vs</h4>
+            </div>
+            <div class="main222">
+              <p>Cricket Talks</p>
+              <p>9.1M views . 3 days ago</p>
+            </div>
+          </div>
+          <div class="main23">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="left">
+      <div class="left1">
+        <table>
+          <tr>
+            <th>
+              <i class="fa-solid fa-bars menubar"></i>
+            </th>
+            <th>
+              <div class="left11">
+                <img src="YTLOGOO.png" alt="YT LOGO" class="YTLOGO" />
+                <div class="left12">
+                  <p>IN</p>
+                </div>
+              </div>
+            </th>
+          </tr>
+        </table>
+      </div>
+      <div class="left2">
+        <div class="left21">
+          <table class="table1" cellspacing="2px" cellpadding="10px">
+            <tr>
+              <td>
+                <i class="fa-solid fa-house"></i>
+              </td>
+              <td>Home</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-photo-film"></i>
+              </td>
+              <td>Shorts</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-ticket"></i>
+              </td>
+              <td>Subscriptions</td>
+            </tr>
+          </table>
+          <hr />
+          <div class="table2">
+            <b>You</b>
+            <i class="fa-solid fa-chevron-right rightArrow"></i>
+          </div>
+          <table class="table1" cellspacing="2px" cellpadding="10px">
+            <tr>
+              <td>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </td>
+              <td>History</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-list"></i>
+              </td>
+              <td>Playlists</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-play"></i>
+              </td>
+              <td>Your Videos</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-tower-broadcast"></i>
+              </td>
+              <td>Your podcasts</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-regular fa-clock"></i>
+              </td>
+              <td>Watch later</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-regular fa-thumbs-up"></i>
+              </td>
+              <td>Liked Videos</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-download"></i>
+              </td>
+              <td>Downloads</td>
+            </tr>
+          </table>
+          <hr />
+          <h4 class="exploretag">Explore</h4>
+          <table class="table1" cellspacing="2px" cellpadding="10px">
+            <tr>
+              <td>
+                <i class="fa-solid fa-bag-shopping"></i>
+              </td>
+              <td>Shopping</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-music"></i>
+              </td>
+              <td>Music</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-clapperboard"></i>
+              </td>
+              <td>Movies</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-wifi"></i>
+              </td>
+              <td>Live</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-gamepad"></i>
+              </td>
+              <td>Gaming</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-newspaper"></i>
+              </td>
+              <td>News</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-trophy"></i>
+              </td>
+              <td>Sports</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-graduation-cap"></i>
+              </td>
+              <td>Courses</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-hat-wizard"></i>
+              </td>
+              <td>Fashion & Beauty</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-solid fa-tower-broadcast"></i>
+              </td>
+              <td>Podcasts</td>
+            </tr>
+          </table>
+          <hr>
+          <table class="table1" cellspacing="2px" cellpadding="10px">
+            <tr>
+              <td>
+                <i class="fa-solid fa-gear"></i>
+              </td>
+              <td>Settings</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-regular fa-flag"></i>
+              </td>
+              <td>Report history</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-regular fa-circle-question"></i>
+              </td>
+              <td>Help</td>
+            </tr>
+            <tr>
+              <td>
+                <i class="fa-regular fa-message"></i>
+              </td>
+              <td>Send feedback</td>
+            </tr> 
+          </table>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
